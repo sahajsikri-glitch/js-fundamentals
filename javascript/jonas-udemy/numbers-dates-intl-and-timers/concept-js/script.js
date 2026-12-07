@@ -254,3 +254,26 @@ btnSort.addEventListener("click", function (e) {
 /////////////////////////////////////////////////
 /////////////////////////////////////////////////
 // LECTURES
+
+// converting and checking number
+// eg
+console.log(23 == 23.0); //true
+// js works like it :
+console.log(0.1 + 0.2); //0.3000000000004
+console.log(0.1 + 0.2 == 0.3); //false
+// converting str to num :
+// way-01
+console.log(Number("23")); //23
+// way-02
+console.log(+"23"); //23
+//parsing:string needs to start with a number
+console.log(Number.parseInt("30px")); //30
+console.log(Number.parseInt("e34")); //wrong
+console.log(Number(parseFloat("2.5rem"))); //2.5
+// isNaN ->DONT USE THIS USE ISFINITE INSTEAD OF THIS
+console.log(Number.isNaN(20)); //false
+console.log(Number.isNaN("20")); //false
+// isFinite ->checking if value is a number
+console.log(Number.isFinite(20));
+console.log(Number.isFinite("20"));
+console.log(Number.isFinite(23 / 0));
