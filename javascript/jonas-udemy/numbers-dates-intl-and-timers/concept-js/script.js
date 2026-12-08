@@ -116,7 +116,7 @@ const calcDisplaySummary = function (acc) {
   const out = acc.movements
     .filter((mov) => mov < 0)
     .reduce((acc, mov) => acc + mov, 0);
-  labelSumOut.textContent = `${Math.abs(out)}€`;
+  labelSumOut.textContent = `${Math.abs(out).toFixed(2)}€`;
 
   const interest = acc.movements
     .filter((mov) => mov > 0)
@@ -126,7 +126,7 @@ const calcDisplaySummary = function (acc) {
       return int >= 1;
     })
     .reduce((acc, int) => acc + int, 0);
-  labelSumInterest.textContent = `${interest}€`;
+  labelSumInterest.textContent = `${interest.toFIxed(2)}€`;
 };
 
 const createUsernames = function (accs) {
@@ -206,7 +206,7 @@ btnTransfer.addEventListener("click", function (e) {
 btnLoan.addEventListener("click", function (e) {
   e.preventDefault();
 
-  const amount = Number(inputLoanAmount.value);
+  const amount = Math.floor(inputLoanAmount.value);
 
   if (
     amount > 0 &&
@@ -277,3 +277,36 @@ console.log(Number.isNaN("20")); //false
 console.log(Number.isFinite(20));
 console.log(Number.isFinite("20"));
 console.log(Number.isFinite(23 / 0));
+
+// Math and roundding :
+// eg :
+console.log(Math.sqrt(25));
+console.log(Math.max(5, 18, 23, 9, 22, 11)); //23
+console.log(Math.max(5, 18, "23px", 9, 22, 11)); // nan
+// area of a circle :
+console.log(Math.PI * Number.parseFloat("10px") ** 2);
+// random function :
+console.log(Math.trunc(Math.random() + 1));
+// trunc -> to remove deminals value
+// +1 to get highest number as 6 !
+
+// random function generator :
+const randomInt = (min, max) =>
+  Math.floor(Math.random() * (max - min + 1)) + min;
+randomInt(10, 20);
+// floor round & ceil :
+console.log(Math.round(23.2)); //23
+console.log(Math.round(23.9)); //24
+// round -UP
+console.log(Math.ceil(23.2)); //24
+console.log(Math.ceil(23.9)); //24
+// round -DOWN
+console.log(Math.floor(23.2)); //23
+console.log(Math.floor(23.9)); //23
+// floor and trunc works SAME -> +ve num
+// DIFFERENT -> -ve num
+
+// Rounding the deccimals :
+console.log((2.7).toFixed(0));
+console.log((2.5).toFixed(2));
+console.log((2.345).toFixed(2));
