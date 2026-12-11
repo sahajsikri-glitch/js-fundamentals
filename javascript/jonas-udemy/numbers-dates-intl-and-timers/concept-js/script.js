@@ -336,3 +336,21 @@ const PI = 3.141_21; // allowed
 
 const num1 = Number("253_191"); // NaN
 const num2 = parseInt("241_129"); // 241
+
+// Working with BigInt :
+// safe integer :
+console.log(2 ** 53 - 1); //9007199...
+console.log(Number.MAX_SAFE_INTEGER); //9007199...
+// unsafe integer ->any integer bigger than this
+
+// converting regualr num -> BigInt : n
+console.log(2719737371293712893712378219291n);
+// operations :
+console.log(12917319283712893n + 8397213821328n);
+// IMP -> Cannot mix bigint and int :
+// console.log(81 * 3123218739213823092802n); //WRONG
+console.log(20n == 20); //TRUE
+console.log(20n === 20); // false
+// Division -> cutoff decimal parts :
+console.log(11n / 3n); //3n
+console.log(11 / 3); // 3.3333
