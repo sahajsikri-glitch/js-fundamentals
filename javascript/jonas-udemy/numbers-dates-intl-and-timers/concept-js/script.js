@@ -310,3 +310,10 @@ console.log(Math.floor(23.9)); //23
 console.log((2.7).toFixed(0));
 console.log((2.5).toFixed(2));
 console.log((2.345).toFixed(2));
+
+// Remainder operator :
+labelBalance.addEventListener("click", function () {
+  [...document.querySelectorAll(".movements_row")].forEach(function (row, i) {
+    if (i % 2 === 0) row.style.backgroundColor = "oranged";
+  });
+});
