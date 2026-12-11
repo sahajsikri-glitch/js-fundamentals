@@ -312,8 +312,27 @@ console.log((2.5).toFixed(2));
 console.log((2.345).toFixed(2));
 
 // Remainder operator :
+// eg
 labelBalance.addEventListener("click", function () {
   [...document.querySelectorAll(".movements_row")].forEach(function (row, i) {
     if (i % 2 === 0) row.style.backgroundColor = "oranged";
   });
 });
+
+//Numeric seperators
+//eg
+const diameter = 207_919_000;
+console.log(diameter);
+
+const price = 349_033;
+console.log(price);
+
+const transferfee1 = 15_00;
+const transferfee2 = 1_500;
+// restrictions :
+// const PI = 3._14121; NOT ALLOWED
+const PI = 3.141_21; // allowed
+// can place it in between numbers !
+
+const num1 = Number("253_191"); // NaN
+const num2 = parseInt("241_129"); // 241
